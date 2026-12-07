@@ -64,6 +64,8 @@ ol.pubs .j{font-style:italic}
 .sw{padding:0 0 12px;break-inside:avoid}
 .sw b{font:500 17px var(--serif)}
 .sw span{display:block;color:var(--muted);font-size:14.5px;line-height:1.45}
+.sw small{display:block;font:500 11.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin-top:2px}
+.intro{margin:0 0 14px;max-width:66ch}
 dl.sk{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}
 dl.sk dt{font:500 12px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
 dl.sk dd{margin:0}
@@ -98,7 +100,7 @@ a{text-decoration:none}
 </header>
 
 <section><h2>Profile</h2>
-<p class="profile">Computational biologist working with single-cell and spatial omics and image-based analysis, with a focus on neuroinflammation and multiple sclerosis. I develop open-source software for analysing and sharing spatial data, including KaroSpace and AI agents for spatial analysis, and co-founded the spatial omics consultancy Spatialist.</p>
+<p class="profile">Computational biologist working with single-cell and spatial omics and image-based analysis, with a focus on neuroinflammation and multiple sclerosis. I develop open-source software for analysing and sharing spatial data, including KaroSpace and AI agents for spatial analysis, and co-founded the spatial omics consultancy Spatialist. Outside research I design and ship my own apps, from a cross-platform reference manager to tools for my family and my training.</p>
 </section>
 
 <section><h2>Experience</h2>
@@ -133,8 +135,15 @@ a{text-decoration:none}
 </div>
 </section>
 
-<section><h2>Software</h2>
+<section><h2>Research software</h2>
 <div class="two" id="sw"></div>
+</section>
+
+<section><h2>Independent projects</h2>
+<div>
+<p class="intro">Apps and tools I have designed and built on my own, each starting from a problem I ran into myself.</p>
+<div class="two" id="ip"></div>
+</div>
 </section>
 
 <section><h2>Teaching</h2>
@@ -188,6 +197,16 @@ const sw=[
 ['MANA','Metric-aware neighbourhood aggregation, generalising CellCharter.'],
 ['bejsor','Baysor fork that reduces memory use on transcript-dense datasets.']];
 document.getElementById('sw').innerHTML=sw.map(([n,d])=>`<div class="sw"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
+const ip=[
+['Lunta','getlunta.app','https://getlunta.app','Rust · macOS, iOS, Android, Windows, Linux','Reference manager that reads papers as reflowable text, with full-text search, annotations and citations into Word and Google Docs.'],
+['Styrman','getstyrman.app','https://getstyrman.app','Rust + Swift · iOS app and CLI (Homebrew)','Lets you steer AI coding agents such as Claude Code and Codex from your phone.'],
+['Grepp','getgrepp.app','https://getgrepp.app','Swift · iOS','Strength-training log that writes every session to a plain Markdown file and pushes it to GitHub, with a Claude-based coach. No server, no database.'],
+['Bylta','bylta.app','https://bylta.app','Swift · iOS','Tells parents what their preschoolers should wear today, based on SMHI weather forecasts.'],
+['Lindra','GitHub','https://github.com/christoffermattssonlangseth/Lindra','Swift · iOS','Tracks children\'s ibuprofen and paracetamol doses.'],
+['Karv','GitHub','https://github.com/christoffermattssonlangseth/karv','Swift · iOS, widgets, macOS menu bar','Tracks usage of Claude, Codex and Gemini subscriptions.'],
+['EisenMat','GitHub','https://github.com/christoffermattssonlangseth/EisenMat','To-do app','Prioritises tasks with the Eisenhower matrix; inspired by the EMBO lab leadership course.'],
+['FlavourCards','GitHub','https://github.com/christoffermattssonlangseth/FlavourCards','Python · game','A card game made for the MolNeuro research retreat.']];
+document.getElementById('ip').innerHTML=ip.map(([n,lt,u,p,d])=>`<div class="sw"><b>${esc(n)}</b> · <a href="${esc(u)}">${esc(lt)}</a><small>${esc(p)}</small><span>${esc(d)}</span></div>`).join('');
 
 document.getElementById('print').addEventListener('click',()=>{try{window.print()}catch(e){}});
 }
