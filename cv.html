@@ -185,9 +185,7 @@ const sw=[
 ['spatialrs','Rust CLI for neighbour graphs, NMF, spatial aggregation and niche detection from .h5ad.'],
 ['lesionSegmenter','Segments lesion core, rim and peri-lesion regions from cellular stains.'],
 ['MANA','Metric-aware neighbourhood aggregation, generalising CellCharter.'],
-['bejsor','Baysor fork that reduces memory use on transcript-dense datasets.'],
-['Lunta','Cross-platform reference manager with reflowable reading, full-text search and citation export.'],
-['Styrman','iOS app and CLI for steering AI coding agents remotely.']];
+['bejsor','Baysor fork that reduces memory use on transcript-dense datasets.']];
 document.getElementById('sw').innerHTML=sw.map(([n,d])=>`<div class="sw"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
 
 document.getElementById('print').addEventListener('click',()=>{try{window.print()}catch(e){}});
