@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Christoffer Mattsson Langseth</title>
+<meta name="description" content="Curriculum vitae of Christoffer Mattsson Langseth, computational biologist at Karolinska Institutet.">
+<meta name="google-site-verification" content="bxm84QAbweXseBKDcJlfrQlISgCQprSe6JPN4gG6qeU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23130c1b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23f08aab' stroke-width='1.6'/%3E%3Cpath d='M12 13 6 8M12 19l-6 5M20 16h8' stroke='%23f08aab' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal academic CV, same family as the home page
+   IDEA   a well-set CV: label gutter on the left, dated entries in a ruled column, prints as two-ish A4 pages
+   PICTURE none beyond the type; one rose rule under the name
+   COLOUR slide paper on screen, pure white on print; hematoxylin ink, rose for dates and marks
+   TYPE   Newsreader + Inter Tight + IBM Plex Mono labels
+   LAYOUT 200px section labels | content; phone stacks labels above content */
+:root{color-scheme:light dark;
+--paper:light-dark(#f4eff1,#150e1b);--sheet:light-dark(#fffdfe,#1a1220);--ink:light-dark(#1d1230,#efe7f0);--muted:light-dark(#625570,#b2a6bc);
+--rose:light-dark(#b8456a,#f08aab);--rule:light-dark(#1d123020,#efe7f022);
+--serif:Newsreader,Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 0}
+.bar a,.bar button{font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:none;border:0;padding:12px 0;cursor:pointer}
+.bar button{border:1px solid var(--ink);padding:11px 16px;border-radius:999px}
+.bar button:hover,.bar a:hover{color:var(--rose);border-color:var(--rose)}
+.sheet{max-width:980px;margin:16px auto 64px;background:var(--sheet);border:1px solid var(--rule);padding:clamp(28px,5vw,64px) clamp(18px,5vw,64px)}
+header{padding-bottom:26px;border-bottom:2px solid var(--rose);margin-bottom:8px}
+h1{font:400 clamp(38px,5.4vw,58px)/1 var(--serif);letter-spacing:-.015em;margin:0}
+.role{font:italic 400 21px/1.35 var(--serif);margin:10px 0 16px;color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.contact span{white-space:nowrap}
+section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--rule);break-inside:auto}
+section:last-of-type{border-bottom:0}
+h2{font:500 12.5px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:3px 0 0}
+.profile{margin:0;font-size:17px;max-width:66ch}
+.e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:0 0 18px;break-inside:avoid}
+.e:last-child{padding-bottom:0}
+.e h3{font:500 19px/1.3 var(--serif);margin:0}
+.e time{font:500 13px/1.9 var(--mono);color:var(--rose);white-space:nowrap}
+.e .org{grid-column:1/-1;color:var(--muted);font-size:15px}
+.e ul{grid-column:1/-1;margin:6px 0 0;padding-left:18px}
+.e li{margin:3px 0}
+.e p{grid-column:1/-1;margin:4px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 16px;font-size:15px;color:var(--muted)}.stats span{white-space:nowrap}
+.stats b{font:400 26px/1 var(--serif);color:var(--ink);margin-right:6px}
+ol.pubs{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pubs li{display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;break-inside:avoid}
+ol.pubs li::before{content:attr(data-n);font:500 13px/1.8 var(--mono);color:var(--muted)}
+ol.pubs .t{font-weight:600}
+ol.pubs .j{font-style:italic}
+.me{font-weight:600;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
+.lm{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-left:6px;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.sw{padding:0 0 12px;break-inside:avoid}
+.sw b{font:500 17px var(--serif)}
+.sw span{display:block;color:var(--muted);font-size:14.5px;line-height:1.45}
+dl.sk{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px}
+dl.sk dt{font:500 12px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+dl.sk dd{margin:0}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}dl.sk{grid-template-columns:minmax(0,1fr);gap:0}dl.sk dd{margin-bottom:10px}}
+@media print{
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{color-scheme:light}
+body{background:#fff;color:#1d1230;font-size:10pt}
+.bar{display:none}
+.sheet{margin:0;border:0;padding:0;max-width:none;background:#fff}
+section{display:block;padding:10px 0}h2{margin:0 0 6px;break-after:avoid}.stats{margin-bottom:6px}.stats b{font-size:16pt}
+h1{font-size:30pt}.role{font-size:13pt;margin:4px 0 8px}
+.e h3{font-size:12pt}.e{padding-bottom:9px}
+ol.pubs li{padding:4px 0;font-size:9.5pt}
+.profile{font-size:10.5pt}
+a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Home</a><button id="print" type="button">Print or save as PDF</button></div>
+<main class="sheet">
+<header>
+<h1>Christoffer Mattsson Langseth</h1>
+<p class="role">Computational biologist · Postdoctoral researcher, Karolinska Institutet</p>
+<div class="contact">
+<span>Stockholm, Sweden</span>
+<a href="mailto:christoffer.langseth@gmail.com">christoffer.langseth@gmail.com</a>
+<a href="https://github.com/christoffermattssonlangseth">github.com/christoffermattssonlangseth</a>
+<a href="https://www.linkedin.com/in/christoffer-mattsson-langseth-76427011a/">LinkedIn</a>
+</div>
+</header>
+
+<section><h2>Profile</h2>
+<p class="profile">Computational biologist working with single-cell and spatial omics and image-based analysis, with a focus on neuroinflammation and multiple sclerosis. I develop open-source software for analysing and sharing spatial data, including KaroSpace and AI agents for spatial analysis, and co-founded the spatial omics consultancy Spatialist.</p>
+</section>
+
+<section><h2>Experience</h2>
+<div>
+<div class="e"><h3>Postdoctoral researcher</h3><time>2024–present</time><div class="org">Karolinska Institutet · Castelo-Branco lab</div>
+<ul><li>Spatial and single-cell transcriptomics of neuroinflammation in multiple sclerosis and EAE.</li><li>Lead developer of KaroSpace, an open-source framework for interactive multi-sample spatial omics viewers.</li><li>Funded by a Hjärnfonden postdoctoral fellowship (3 MSEK).</li></ul></div>
+<div class="e"><h3>Co-founder and CTO</h3><time>2023–present</time><div class="org"><a href="https://www.spatial.ist">Spatialist</a></div>
+<ul><li>Advises academic and industry groups on single-cell and spatial omics strategy.</li><li>Builds custom computational workflows for spatial data analysis.</li></ul></div>
+<div class="e"><h3>PhD student</h3><time>2018–2023</time><div class="org">Stockholm University</div>
+<ul><li>Developed spatial omics methods (HybISS) and analysis pipelines.</li><li>Led integrative studies of human cortical architecture and CNS neuroinflammation.</li></ul></div>
+</div>
+</section>
+
+<section><h2>Grants and awards</h2>
+<div>
+<div class="e"><h3>Hjärnfonden postdoctoral fellowship</h3><time>2025–2026</time><p>3,000,000 SEK to study molecular mechanisms in neuroinflammation.</p></div>
+</div>
+</section>
+
+<section><h2>Education</h2>
+<div>
+<div class="e"><h3>PhD, Biochemistry (bioinformatics)</h3><time>2023</time><div class="org">Stockholm University · <a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A1929647">Thesis</a></div></div>
+<div class="e"><h3>MSc, Biology (cell and molecular biology)</h3><time></time><div class="org">Uppsala University</div></div>
+</div>
+</section>
+
+<section><h2>Publications</h2>
+<div>
+<div class="stats" id="stats"></div>
+<ol class="pubs" id="pubs"></ol>
+<p class="note">* equal contribution. Own name underlined.</p>
+</div>
+</section>
+
+<section><h2>Software</h2>
+<div class="two" id="sw"></div>
+</section>
+
+<section><h2>Teaching</h2>
+<div>
+<div class="e"><h3>Biochemistry (1BI051), Biomedicine</h3><time>KI</time><p>Organised and led advanced seminars on glycolysis, gluconeogenesis and glycogen metabolism.</p></div>
+<div class="e"><h3>Basic Science 2 (2LA001), Medicine</h3><time>KI</time><p>Tutored cell biology exercises and mentored medical students in scientific communication; examiner for poster presentations.</p></div>
+<div class="e"><h3>Biochemistry I (KB2003)</h3><time>SU</time><p>Teaching assistant for laboratory exercises; lectures on fundamental biochemical molecules and reactions.</p></div>
+<div class="e"><h3>Guest lectures, Åva gymnasium</h3><time>Yearly</time><p>Careers in medical research and computational biology for upper-secondary students on the medical track.</p></div>
+</div>
+</section>
+
+<section><h2>Skills</h2>
+<dl class="sk">
+<dt>Data</dt><dd>10x Xenium, Visium, MERSCOPE/MERFISH, in situ sequencing (ISS, HybISS), DBiT-seq, single-cell RNA-seq, spatial proteomics</dd>
+<dt>Analysis</dt><dd>Cell segmentation (Baysor), spatial neighbourhoods and niches, optimal transport, image analysis, AnnData/Scanpy ecosystem</dd>
+<dt>Languages</dt><dd>Python, R, Rust, Swift, Julia</dd>
+</dl>
+</section>
+</main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M='<span class="me">Langseth, C.M.</span>',Ms='<span class="me">Langseth, C.M.*</span>';
+const pubs=[
+[2026,1,'KaroSpace: a rapid-access framework for interactive exploration of multi-sample spatial omics data',M+', Hervé, B., Piechaczyk, H.P., Lor, Y.K., Sun, T. &amp; Castelo-Branco, G.','bioRxiv (preprint)','10.64898/2026.03.10.710790'],
+[2025,2,'Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows','Salas, S.M., Kuemmerle, L.B.*, '+Ms+', et al.','Nature Methods','10.1038/s41592-025-02617-2'],
+[2024,1,'Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology',Ms+', Kukanja, P.*, et al.','Cell 187, 1990–2009','10.1016/j.cell.2024.02.030'],
+[2024,2,'Open-source, high-throughput targeted in situ transcriptomics for developmental and tissue biology','Lee, H., '+Ms+', Salas, S.M.*, Sariyar, S.*, et al.','Development 151','10.1242/dev.202448'],
+[2024,0,'Deconwolf enables high-performance deconvolution of wide-field fluorescence microscopy images','Wernersson, E., et al. (incl. '+M+')','Nature Methods 21, 1245–1256',''],
+[2024,0,'scTrends: a living review of commercial single-cell and spatial ’omic technologies','Jonghe, J.D., et al. (incl. '+M+')','Cell Genomics 4, 100723',''],
+[2023,0,'Profiling spatiotemporal gene expression of the developing human spinal cord and implications for ependymoma origin','Li, X., et al. (incl. '+M+')','Nature Neuroscience 26',''],
+[2023,0,'SpaceTx: a roadmap for benchmarking spatial transcriptomics exploration of the brain','Long, B., Miller, J., SpaceTx Consortium &amp; '+M,'arXiv','10.48550/arxiv.2301.08436'],
+[2023,0,'Reference-based cell type matching of in situ image-based spatial transcriptomics data on primary visual cortex','Zhang, Y., et al. (incl. '+M+')','Scientific Reports 13, 9567',''],
+[2022,0,'Developmental landscape of human forebrain at a single-cell level identifies early waves of oligodendrogenesis','van Bruggen, D., Pohl, F., '+M+', et al.','Developmental Cell 57, 1421–1436',''],
+[2021,1,'Comprehensive in situ mapping of human cortical transcriptomic cell types',M+', Gyllborg, D., et al.','Communications Biology 4, 998','10.1038/s42003-021-02517-z'],
+[2021,0,'Spatial and temporal heterogeneity in the lineage progression of fine oligodendrocyte subtypes','Hilscher, M.M., '+M+', et al.','BMC Biology 20, 122',''],
+[2021,0,'Evaluation of immuno-rolling circle amplification for multiplex detection','Horta, S., et al. (incl. '+M+')','Analytical Chemistry','10.1021/acs.analchem.1c00172'],
+[2021,0,'Matisse: a MATLAB-based analysis toolbox for in situ sequencing expression maps','Salas, S.M., Gyllborg, D., '+M+' &amp; Nilsson, M.','BMC Bioinformatics 22, 391',''],
+[2021,0,'Molecular architecture of the developing mouse brain','La Manno, G., et al. (incl. '+M+')','Nature 596',''],
+[2020,0,'Hybridization-based in situ sequencing (HybISS) for spatially resolved transcriptomics','Gyllborg, D., '+M+', et al.','Nucleic Acids Research','10.1093/nar/gkaa792']];
+const n=pubs.length,lead=pubs.filter(p=>p[1]).length,first=pubs.filter(p=>p[1]===1).length;
+document.getElementById('stats').innerHTML=`<span><b>${n}</b>publications</span><span><b>${first}</b>first author</span><span><b>${lead-first}</b>equal contribution</span><span><b>${pubs.at(-1)[0]}–${pubs[0][0]}</b></span>`;
+document.getElementById('pubs').innerHTML=pubs.map(([y,l,t,a,j,d],i)=>`<li data-n="${n-i}."><span>${a} (${y}). <span class="t">${d?`<a href="https://doi.org/${esc(d)}">${esc(t)}</a>`:esc(t)}</span>. <span class="j">${esc(j)}</span>.${l?`<span class="lm">${l===1?'first author':'equal contribution'}</span>`:''}</span></li>`).join('');
+
+const sw=[
+['KaroSpace','Framework for interactive, shareable multi-sample spatial omics viewers, with a no-code builder, an R version, a Rust companion CLI and an AI agent for setup.'],
+['Lightyear','AI agent for spatial omics analysis.'],
+['spatialrs','Rust CLI for neighbour graphs, NMF, spatial aggregation and niche detection from .h5ad.'],
+['lesionSegmenter','Segments lesion core, rim and peri-lesion regions from cellular stains.'],
+['MANA','Metric-aware neighbourhood aggregation, generalising CellCharter.'],
+['bejsor','Baysor fork that reduces memory use on transcript-dense datasets.'],
+['Lunta','Cross-platform reference manager with reflowable reading, full-text search and citation export.'],
+['Styrman','iOS app and CLI for steering AI coding agents remotely.']];
+document.getElementById('sw').innerHTML=sw.map(([n,d])=>`<div class="sw"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
+
+document.getElementById('print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+}
+</script>
+</body>
+</html>
