@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christoffer Mattsson Langseth</title>
+<meta name="description" content="Computational biologist at Karolinska Institutet, mapping the inflamed nervous system one cell at a time.">
+<meta name="google-site-verification" content="bxm84QAbweXseBKDcJlfrQlISgCQprSe6JPN4gG6qeU">
+<meta property="og:title" content="Christoffer Mattsson Langseth">
+<meta property="og:description" content="Computational biologist at Karolinska Institutet, mapping the inflamed nervous system one cell at a time.">
+<meta property="og:image" content="img/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23130c1b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23f08aab' stroke-width='1.6'/%3E%3Cpath d='M12 13 6 8M12 19l-6 5M20 16h8' stroke='%23f08aab' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a scientist's personal page: quiet, confident, crafted; lets the work speak
+   IDEA   a natural-history plate: stained-slide paper, journal serif, rose line drawings of cells between sections
+   PICTURE full-bleed portrait fading into night; later a live tissue section you can explore
+   COLOUR night #130c1b bands, slide paper, hematoxylin ink, rose for drawings and underlines; dark theme = paper at night
+   TYPE   Newsreader (display) + Inter Tight (text) + IBM Plex Mono (section labels)
+   LAYOUT hero: photo right, name bottom-left; sections as § plates with a label gutter; phone: photo top, name over its foot */
+:root{color-scheme:light dark;
+--paper:light-dark(#f4eff1,#150e1b);--ink:light-dark(#1d1230,#efe7f0);--muted:light-dark(#625570,#b2a6bc);
+--rose:light-dark(#b8456a,#f08aab);--rule:light-dark(#1d123020,#efe7f022);--card:light-dark(#fbf8f9,#1b1322);
+--night:#130c1b;--nink:#f3ecf2;
+--t0:light-dark(#4a2a82,#a98cf5);--t1:light-dark(#2f8f86,#55d4c4);--t2:light-dark(#d0688a,#ff8fb3);
+--t3:light-dark(#9a4a12,#f2a462);--t4:light-dark(#c9a227,#f3d052);--t5:light-dark(#5b6b85,#9fb2d4);
+--serif:Newsreader,Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:3px}
+.sec{font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+.plate{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.inner{max-width:1120px;margin:0 auto}
+.hero{position:relative;background:var(--night);color:var(--nink);min-height:min(100svh,920px);display:grid;overflow:hidden}
+.hero img{position:absolute;top:0;right:0;height:100%;width:min(58%,780px);object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(to right,transparent,#000 38%);mask-image:linear-gradient(to right,transparent,#000 38%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--night))}
+.topnav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;flex-wrap:wrap;gap:4px 22px;padding:22px max(5vw,16px)}
+.topnav a{font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--nink);text-decoration:none;padding:8px 0;opacity:.85}
+.topnav a:hover{opacity:1;color:#f08aab}
+.topnav .cv{margin-left:auto}
+.name{position:relative;z-index:2;align-self:end;padding:0 max(5vw,16px) clamp(40px,7vw,88px);max-width:780px}
+.name h1{font-size:clamp(52px,8vw,112px);line-height:.95;color:var(--nink)}
+.name p{font:italic 400 clamp(19px,2vw,24px)/1.4 var(--serif);margin:22px 0 0;max-width:30ch;color:#ddd2dc}
+.orn{display:block;margin:0 auto;width:min(260px,70%);height:auto;color:var(--rose)}
+.orn *{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.orn .f{fill:currentColor;stroke:none}
+.about{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(32px,6vw,96px);align-items:start}
+.prose{max-width:620px;justify-self:center}
+.prose p{margin:0 0 1.25em}
+.side h3{font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 14px}
+.side dl{margin:0}
+.side div{border-top:1px solid var(--rule);padding:14px 0}
+.side dt{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.side dd{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.rows li{border-top:1px solid var(--rule)}
+.rows .r{display:grid;grid-template-columns:220px minmax(0,1fr) 20px;gap:6px 28px;padding:20px 0;text-decoration:none;color:var(--ink)}
+.rows .k{font:500 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.rows .t{font:400 22px/1.25 var(--serif);display:block}
+.rows .d{display:block;margin-top:4px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.rows .ar{color:var(--muted);font-size:15px;padding-top:4px;transition:transform .2s}
+.rows a.r:hover .t{color:var(--rose)}
+.rows a.r:hover .ar{color:var(--rose);transform:translate(2px,-2px)}
+.sub{font:italic 400 20px/1.3 var(--serif);margin:44px 0 10px;color:var(--muted)}
+.more{display:inline-block;margin-top:18px;font:italic 400 18px var(--serif)}
+.lead{font:400 clamp(22px,2.4vw,28px)/1.35 var(--serif);max-width:34ch;margin:0 0 32px}
+.figcard{background:var(--card);border:1px solid var(--rule);margin:0 0 48px}
+.fig{position:relative;min-height:420px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 8px}
+.legend button{font:500 14px "Inter Tight",sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:8px 13px;min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.legend button i{width:10px;height:10px;border-radius:50%;background:currentColor;display:block}
+.legend button[aria-pressed=true]{border-color:var(--ink)}
+.cap{margin:0;padding:2px 18px 16px;font:400 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+details{margin-top:28px}
+summary{cursor:pointer;font:italic 400 19px var(--serif);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+.tabs button{font:500 14px "Inter Tight",sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pubs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 28px}
+.yr{font:400 24px var(--serif);padding-top:14px;color:var(--rose)}
+.pubs ol{list-style:none;margin:0;padding:0}
+.pubs li{padding:14px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5}
+.pubs .pt{font:400 18px/1.3 var(--serif);display:block;margin-bottom:3px}
+.pubs .pa{color:var(--muted)}
+.me{color:var(--ink);font-weight:600}
+.lm{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-left:8px;white-space:nowrap}
+.contact{background:var(--night);color:var(--nink);position:relative;overflow:hidden}
+.contact .orn{position:absolute;right:-60px;bottom:-30px;width:min(620px,80%);color:#f08aab;opacity:.22;margin:0}
+.contact .sec{color:#b9adbf}
+.contact h2{font-size:clamp(44px,6vw,80px)}
+.contact .it{font:italic 400 21px var(--serif);color:#d6cad6;margin:14px 0 34px}
+.mail{font:400 clamp(24px,3.4vw,40px)/1.2 var(--serif);color:var(--nink);overflow-wrap:anywhere}
+.clinks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px}
+.clinks a,footer a{font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--nink);padding:8px 0}
+.clinks a:hover,footer a:hover{color:#f08aab}
+footer{background:#0d0813;color:#a89caf;padding:22px max(5vw,16px);font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+footer .inner{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.prose{justify-self:start}.rows .r{grid-template-columns:150px minmax(0,1fr) 20px}.pubs{grid-template-columns:150px minmax(0,1fr)}.fig{min-height:340px}}
+@media(max-width:640px){
+.hero{min-height:0;grid-template-rows:auto auto}
+.hero img{position:relative;width:100%;height:72svh;max-height:620px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hero::after{display:none}
+.name{margin-top:-120px;padding-bottom:44px}
+.topnav{gap:2px 16px;background:linear-gradient(#130c1bcc,transparent)}
+.rows .r{grid-template-columns:minmax(0,1fr) 20px}.rows .k{grid-column:1/-1;padding:0}
+.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rows .ar{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="o-neuron" viewBox="0 0 260 70"><circle cx="70" cy="35" r="7"/><path d="M63 31 40 16 28 18M40 16 36 6M63 38 42 52 30 50M42 52 40 63M66 28 58 10M66 42 56 60"/><path d="M77 35h18"/><rect x="95" y="31" width="26" height="8" rx="4"/><path d="M121 35h6"/><rect x="127" y="31" width="26" height="8" rx="4"/><path d="M153 35h6"/><rect x="159" y="31" width="26" height="8" rx="4"/><path d="M185 35h20l12-12M205 35l14 2M205 35l10 13"/><circle class="f" cx="217" cy="23" r="2"/><circle class="f" cx="219" cy="37" r="2"/><circle class="f" cx="215" cy="48" r="2"/></symbol>
+<symbol id="o-mito" viewBox="0 0 260 70"><path d="M40 35h34M186 35h34"/><ellipse cx="130" cy="35" rx="54" ry="22"/><ellipse cx="130" cy="35" rx="48" ry="17"/><path d="M90 35c4-14 8-14 10 0s6 14 10 0 8-14 10 0 6 14 10 0 8-14 10 0 6 14 10 0 8-14 10 0"/><circle class="f" cx="40" cy="35" r="2"/><circle class="f" cx="220" cy="35" r="2"/></symbol>
+<symbol id="o-cells" viewBox="0 0 260 70"><circle cx="40" cy="35" r="5"/><circle cx="62" cy="33" r="9"/><circle class="f" cx="62" cy="33" r="3"/><circle cx="88" cy="37" r="6"/><ellipse cx="114" cy="35" rx="12" ry="8"/><circle class="f" cx="114" cy="35" r="3"/><circle cx="142" cy="33" r="7"/><circle cx="166" cy="37" r="10"/><circle class="f" cx="166" cy="37" r="3.4"/><circle cx="192" cy="34" r="6"/><circle cx="214" cy="36" r="4"/></symbol>
+<symbol id="o-helix" viewBox="0 0 260 70"><path d="M30 35c20-30 40-30 50 0s30 30 50 0 30-30 50 0 30 30 50 0"/><path d="M30 35c20 30 40 30 50 0s30-30 50 0 30 30 50 0 30-30 50 0"/><path d="M45 20v30M65 16v38M95 16v38M115 20v30M145 20v30M165 16v38M195 16v38M215 20v30"/></symbol>
+</svg>
+
+<header class="hero">
+<img src="img/hero.jpg" alt="Christoffer Mattsson Langseth, smiling">
+<nav class="topnav" aria-label="Sections"><a href="#about">About</a><a href="#build">Build</a><a href="#research">Research</a><a href="#contact">Contact</a><a class="cv" href="cv.html">CV</a></nav>
+<div class="name">
+<h1>Christoffer Mattsson Langseth</h1>
+<p>Computational biologist at Karolinska Institutet, mapping the inflamed nervous system one cell at a time.</p>
+</div>
+</header>
+
+<section class="plate" id="about"><div class="inner">
+<p class="sec">§01 — About</p>
+<div class="about">
+<div class="prose">
+<p>I study what goes wrong in the brain and spinal cord in multiple sclerosis, by measuring which genes every cell expresses without taking the tissue apart. I'm a postdoc in the Castelo-Branco group at <a href="https://ki.se/personer/christoffer-mattsson-langseth">Karolinska Institutet</a>, where a <a href="https://www.hjarnfonden.se">Hjärnfonden</a> fellowship lets me follow a hunch: that the energy state of glial cells, and their mitochondria in particular, decides whether a lesion grows or heals.</p>
+<p>During my PhD at Stockholm University I helped develop <a href="https://doi.org/10.1093/nar/gkaa792">HybISS</a>, a way to read out gene expression directly in tissue sections. Since then most of my days are spent in code. I wrote <a href="https://karospace.se">KaroSpace</a> so anyone can open a whole spatial dataset in a browser, <a href="https://github.com/christoffermattssonlangseth/Lightyear">Lightyear</a>, an agent that runs spatial analyses, and <a href="https://github.com/christoffermattssonlangseth/KaroSpaceAgent">KaroSpaceAgent</a>, which sets up a viewer from a plain description of a dataset. Several AI coding agents work alongside me most days; I built <a href="https://getstyrman.app">Styrman</a> to steer them from my phone.</p>
+<p>Outside the lab I lift, and I measure that too. Every session goes into a plain-text log that my app <a href="https://getgrepp.app">Grepp</a> pushes to GitHub, and BarVelo is on its way to track bar speed. It feeds back into research: one of my open questions is whether endurance exercise makes the nervous system more resilient to inflammation.</p>
+<p>I also have small kids, and some of my favourite projects started with them. <a href="https://bylta.app">Bylta</a> tells us what they should wear to preschool from SMHI's forecast, and <a href="https://github.com/christoffermattssonlangseth/Lindra">Lindra</a> keeps track of fever medicine on sick nights. I also co-founded <a href="https://www.spatial.ist">Spatialist</a>, which helps other labs and companies plan and analyse spatial omics projects.</p>
+</div>
+<aside class="side">
+<h3>Other things</h3>
+<dl>
+<div><dt>Hjärnfonden fellowship · 2025</dt><dd>3 MSEK for metabolic and mitochondrial mechanisms in neuroinflammation</dd></div>
+<div><dt>Spatialist · 2023–</dt><dd>Co-founder and CTO</dd></div>
+<div><dt>PhD · 2023</dt><dd>Biochemistry (bioinformatics), Stockholm University</dd></div>
+<div><dt>Education</dt><dd>MSc Biology, cell and molecular, Uppsala University</dd></div>
+<div><dt>Teaching</dt><dd>Biochemistry and cell biology at KI and SU; yearly guest lectures at Åva gymnasium</dd></div>
+</dl>
+</aside>
+</div>
+</div></section>
+
+<svg class="orn" viewBox="0 0 260 70" aria-hidden="true"><use href="#o-neuron"/></svg>
+
+<section class="plate" id="build"><div class="inner">
+<p class="sec">§02 — Things I build</p>
+<ul class="rows" id="lab"></ul>
+<p class="sub">And at home</p>
+<ul class="rows" id="life"></ul>
+<a class="more" href="https://github.com/christoffermattssonlangseth">Everything else on GitHub →</a>
+</div></section>
+
+<svg class="orn" viewBox="0 0 260 70" aria-hidden="true"><use href="#o-mito"/></svg>
+
+<section class="plate" id="research"><div class="inner">
+<p class="sec">§03 — Research</p>
+<p class="lead">Where every cell sits, what it is doing, and how that changes as inflammation comes and goes.</p>
+<div class="figcard">
+<div class="fig"><canvas id="tissue" role="img" aria-label="Illustrated spinal cord cross-section with two inflammatory lesions, cells coloured by type"></canvas></div>
+<div class="legend" id="legend"></div>
+<p class="cap">Simulated spinal cord section, drawn for this page · not real data · click a cell type</p>
+</div>
+<ul class="rows" id="sel"></ul>
+<details><summary>All publications</summary>
+<div class="tabs" role="group" aria-label="Filter publications">
+<button id="f-all" aria-pressed="true">All</button>
+<button id="f-lead" aria-pressed="false">First author or equal contribution</button>
+</div>
+<div class="pubs" id="pubs"></div>
+<p style="font-size:14px;color:var(--muted)">* equal contribution</p>
+</details>
+</div></section>
+
+<svg class="orn" viewBox="0 0 260 70" aria-hidden="true" style="margin-bottom:clamp(56px,8vw,112px)"><use href="#o-helix"/></svg>
+
+<section class="plate contact" id="contact">
+<svg class="orn" viewBox="0 0 260 70" aria-hidden="true"><use href="#o-cells"/></svg>
+<div class="inner" style="position:relative">
+<p class="sec">§04 — Contact</p>
+<h2>Get in touch</h2>
+<p class="it">For collaborations, spatial omics questions, talks, or the apps.</p>
+<a class="mail" href="mailto:christoffer.langseth@gmail.com">christoffer.langseth@gmail.com</a>
+<div class="clinks">
+<a href="https://github.com/christoffermattssonlangseth">GitHub</a>
+<a href="https://www.linkedin.com/in/christoffer-mattsson-langseth-76427011a/">LinkedIn</a>
+<a href="https://ki.se/personer/christoffer-mattsson-langseth">Karolinska Institutet</a>
+<a href="https://www.spatial.ist">Spatialist</a>
+</div>
+</div></section>
+<footer><div class="inner"><span>© Christoffer Mattsson Langseth · 2026</span><nav aria-label="Elsewhere"><a href="https://github.com/christoffermattssonlangseth">GitHub</a><a href="https://www.linkedin.com/in/christoffer-mattsson-langseth-76427011a/">LinkedIn</a><a href="cv.html">CV</a></nav></div></footer>
+
+<script>
+{
+const gh='https://github.com/christoffermattssonlangseth/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=([k,t,d,u])=>`<li>${u?`<a class="r" href="${esc(u)}">`:'<div class="r">'}<span class="k">${esc(k)}</span><span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></span><span class="ar" aria-hidden="true">${u?'↗':''}</span>${u?'</a>':'</div>'}</li>`;
+
+const lab=[
+['Spatial omics · Python','KaroSpace','Turns multi-sample spatial omics data into one interactive viewer you can open in any browser. Comes with a no-code builder, an R version and a Rust companion.','https://karospace.se'],
+['Agent · Python','Lightyear','A spatial omics agent. To infinity and beyond the cluster.',gh+'Lightyear'],
+['Agent · Python','KaroSpaceAgent','Describe your dataset in plain words and it configures a KaroSpace viewer for you.',gh+'KaroSpaceAgent'],
+['Agents · Rust + iOS','Styrman','Steer Claude Code, Codex and other coding agents from your phone.','https://getstyrman.app'],
+['Spatial omics · Rust','spatialrs','Neighbour graphs, NMF, spatial aggregation and niche detection straight from .h5ad, fast.',gh+'spatialrs'],
+['Papers · Rust','Lunta','A reference manager that reads papers as reflowable text, searches everything and cites into Word and Google Docs.','https://getlunta.app'],
+['Image analysis · Python','lesionSegmenter','Splits tissue into lesion core, rim and peri-lesion from cellular stains.',gh+'lesionSegmenter'],
+['Claude skill','analysis-map-skill','Maps every analysis run in a project as a radial mind map with notes and figures.',gh+'analysis-map-skill']];
+const life=[
+['Training · iOS','Grepp','A strength-training log kept as plain Markdown, with a Claude-based coach.','https://getgrepp.app'],
+['Training · iOS','BarVelo','Bar velocity for velocity-based training, built to work with Grepp. In development.',''],
+['Family · iOS','Bylta','What should the kids wear today? Clothing advice for preschoolers from SMHI forecasts.','https://bylta.app'],
+['Family · iOS','Lindra','Keeps track of children\'s ibuprofen and paracetamol doses.',gh+'Lindra'],
+['Tools · iOS + macOS','Karv','Keeps an eye on Claude, Codex and Gemini subscription usage.',gh+'karv']];
+document.getElementById('lab').innerHTML=lab.map(row).join('');
+document.getElementById('life').innerHTML=life.map(row).join('');
+
+const sel=[
+['Software · 2026','KaroSpace: a rapid-access framework for interactive exploration of multi-sample spatial omics data','Preprint, first author. Exploring many spatial samples side by side in the browser, with nothing to install.','https://doi.org/10.64898/2026.03.10.710790'],
+['Neuroinflammation · 2024','Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology','Cell, co-first author. How lesions develop over time in the mouse model of MS, mapped cell by cell and compared with human MS pathology.','https://doi.org/10.1016/j.cell.2024.02.030'],
+['Methods · 2025','Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows','Nature Methods, equal contribution. Quality checks and recommended workflows for 10x Xenium data.','https://doi.org/10.1038/s41592-025-02617-2'],
+['Human brain · 2021','Comprehensive in situ mapping of human cortical transcriptomic cell types','Communications Biology, first author. Placing transcriptomic cell types back into the human cortex.','https://doi.org/10.1038/s42003-021-02517-z'],
+['Methods · 2020','Hybridization-based in situ sequencing (HybISS) for spatially resolved transcriptomics','Nucleic Acids Research. The in situ sequencing method from my PhD.','https://doi.org/10.1093/nar/gkaa792']];
+document.getElementById('sel').innerHTML=sel.map(row).join('');
+
+const pubs=[
+[2026,1,'KaroSpace: a rapid-access framework for interactive exploration of multi-sample spatial omics data','<b class="me">Langseth, C.M.</b>, Hervé, B., Piechaczyk, H.P., Lor, Y.K., Sun, T. &amp; Castelo-Branco, G.','Preprint','10.64898/2026.03.10.710790'],
+[2025,2,'Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows','Salas, S.M., Kuemmerle, L.B.*, <b class="me">Langseth, C.M.*</b>, et al.','Nature Methods','10.1038/s41592-025-02617-2'],
+[2024,1,'Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology','<b class="me">Langseth, C.M.*</b>, Kukanja, P.*, et al.','Cell 187, 1990–2009','10.1016/j.cell.2024.02.030'],
+[2024,2,'Open-source, high-throughput targeted in situ transcriptomics for developmental and tissue biology','Lee, H., <b class="me">Langseth, C.M.*</b>, Salas, S.M.*, Sariyar, S.*, et al.','Development 151','10.1242/dev.202448'],
+[2024,0,'Deconwolf enables high-performance deconvolution of wide-field fluorescence microscopy images','Wernersson, E., et al. (incl. <b class="me">Langseth, C.M.</b>)','Nature Methods 21, 1245–1256',''],
+[2024,0,'scTrends: a living review of commercial single-cell and spatial ’omic technologies','Jonghe, J.D., et al. (incl. <b class="me">Langseth, C.M.</b>)','Cell Genomics 4, 100723',''],
+[2023,0,'Profiling spatiotemporal gene expression of the developing human spinal cord and implications for ependymoma origin','Li, X., et al. (incl. <b class="me">Langseth, C.M.</b>)','Nature Neuroscience 26',''],
+[2023,0,'SpaceTx: a roadmap for benchmarking spatial transcriptomics exploration of the brain','Long, B., Miller, J., SpaceTx Consortium &amp; <b class="me">Langseth, C.M.</b>','arXiv','10.48550/arxiv.2301.08436'],
+[2023,0,'Reference-based cell type matching of in situ image-based spatial transcriptomics data on primary visual cortex','Zhang, Y., et al. (incl. <b class="me">Langseth, C.M.</b>)','Scientific Reports 13, 9567',''],
+[2022,0,'Developmental landscape of human forebrain at a single-cell level identifies early waves of oligodendrogenesis','van Bruggen, D., Pohl, F., <b class="me">Langseth, C.M.</b>, et al.','Developmental Cell 57, 1421–1436',''],
+[2021,1,'Comprehensive in situ mapping of human cortical transcriptomic cell types','<b class="me">Langseth, C.M.</b>, Gyllborg, D., et al.','Communications Biology 4, 998','10.1038/s42003-021-02517-z'],
+[2021,0,'Spatial and temporal heterogeneity in the lineage progression of fine oligodendrocyte subtypes','Hilscher, M.M., <b class="me">Langseth, C.M.</b>, et al.','BMC Biology 20, 122',''],
+[2021,0,'Evaluation of immuno-rolling circle amplification for multiplex detection','Horta, S., et al. (incl. <b class="me">Langseth, C.M.</b>)','Analytical Chemistry','10.1021/acs.analchem.1c00172'],
+[2021,0,'Matisse: a MATLAB-based analysis toolbox for in situ sequencing expression maps','Salas, S.M., Gyllborg, D., <b class="me">Langseth, C.M.</b> &amp; Nilsson, M.','BMC Bioinformatics 22, 391',''],
+[2021,0,'Molecular architecture of the developing mouse brain','La Manno, G., et al. (incl. <b class="me">Langseth, C.M.</b>)','Nature 596',''],
+[2020,0,'Hybridization-based in situ sequencing (HybISS) for spatially resolved transcriptomics','Gyllborg, D., <b class="me">Langseth, C.M.</b>, et al.','Nucleic Acids Research','10.1093/nar/gkaa792']];
+const pubEl=document.getElementById('pubs');
+const renderPubs=lead=>{
+  const list=pubs.filter(p=>!lead||p[1]);
+  const years=[...new Set(list.map(p=>p[0]))];
+  pubEl.innerHTML=years.map(y=>`<div class="yr">${y}</div><ol>${list.filter(p=>p[0]===y).map(([,l,t,a,j,d])=>`<li><span class="pt">${d?`<a href="https://doi.org/${esc(d)}">${esc(t)}</a>`:esc(t)}${l?`<span class="lm">${l===1?'first author':'equal contribution'}</span>`:''}</span><span class="pa">${a}. ${esc(j)}</span></li>`).join('')}</ol>`).join('');
+};
+const fAll=document.getElementById('f-all'),fLead=document.getElementById('f-lead');
+fAll.onclick=()=>{fAll.setAttribute('aria-pressed','true');fLead.setAttribute('aria-pressed','false');renderPubs(false)};
+fLead.onclick=()=>{fLead.setAttribute('aria-pressed','true');fAll.setAttribute('aria-pressed','false');renderPubs(true)};
+renderPubs(false);
+
+/* ---------- tissue section ---------- */
+const types=['Oligodendrocytes','Astrocytes','Neurons','Immune infiltrate','Microglia','Vascular'];
+const legend=document.getElementById('legend');
+legend.innerHTML=types.map((t,i)=>`<button id="ct-${i}" aria-pressed="false"><i style="color:var(--t${i})"></i>${t}</button>`).join('');
+let selT=-1,hover=-1;
+const btns=[...legend.querySelectorAll('button')];
+btns.forEach((b,i)=>{
+  b.onclick=()=>{selT=selT===i?-1:i;btns.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===selT)));draw()};
+  b.onmouseenter=()=>{hover=i;draw()};b.onmouseleave=()=>{hover=-1;draw()};
+});
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ell=(x,y,cx,cy,rx,ry,a)=>{const c=Math.cos(a),s=Math.sin(a),dx=x-cx,dy=y-cy,u=(dx*c+dy*s)/rx,v=(-dx*s+dy*c)/ry;return u*u+v*v<1};
+const L=[{x:-0.92,y:-0.22,r:0.27},{x:0.78,y:0.6,r:0.18}];
+const grey=(x,y)=>{const ax=Math.abs(x);return (ax<0.42&&Math.abs(y-0.02)<0.12)||ell(ax,y,0.3,-0.45,0.11,0.4,0.35)||ell(ax,y,0.42,0.33,0.3,0.26,-0.3)};
+const pick=w=>{let r=rnd(),i=0;for(;i<w.length-1;i++){if((r-=w[i])<0)break}return i};
+const pts=[];
+for(let k=0;k<15000;k++){
+  const x=(rnd()*2-1)*1.45,y=(rnd()*2-1)*1.02,th=Math.atan2(y,x);
+  const edge=1+0.035*Math.sin(5*th)+0.02*Math.sin(11*th+1);
+  if(Math.hypot(x/1.4,y)>edge)continue;
+  let q=9;for(const l of L)q=Math.min(q,Math.hypot(x-l.x,y-l.y)/l.r);
+  let w,acc;
+  if(q<0.7){w=[0.05,0.12,0,0.55,0.28,0];acc=1}
+  else if(q<1.2){w=[0.18,0.25,0,0.04,0.53,0];acc=0.8}
+  else if(grey(x,y)){w=[0.08,0.2,0.6,0,0.07,0.05];acc=0.95}
+  else{w=[0.66,0.16,0,0,0.1,0.08];acc=0.3}
+  if(rnd()>acc)continue;
+  pts.push({x,y,t:pick(w),d:Math.hypot(x,y)/1.5+rnd()*0.15,s:0.75+rnd()*0.5});
+}
+const cv=document.getElementById('tissue'),ctx=cv.getContext('2d');
+const card=cv.closest('.figcard');
+const sw=[...legend.querySelectorAll('i')];
+const labels=[
+  {t:'Lesion core',ax:L[0].x,ay:L[0].y,tx:-1.52,ty:-0.92,al:'right'},
+  {t:'Lesion rim',ax:L[0].x-0.2,ay:L[0].y+0.2,tx:-1.52,ty:0.55,al:'right'},
+  {t:'Grey matter',ax:0.32,ay:-0.58,tx:1.5,ty:-0.92,al:'left'},
+  {t:'White matter',ax:1.18,ay:0.05,tx:1.5,ty:0.05,al:'left'}];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=null,raf=0;
+function draw(now){
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(!W||!H)return;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const narrow=W<560,sc=narrow?Math.min(W/3.05,H/2.25):Math.min(W/4,H/2.3),cx=W/2,cy=H/2;
+  const col=sw.map(e=>getComputedStyle(e).color),ink=getComputedStyle(document.body).color,bg=getComputedStyle(card).backgroundColor;
+  const prog=reduce||t0===null?2:((now||performance.now())-t0)/900;
+  const act=hover>=0?hover:selT,r0=Math.max(1.2,sc*0.0105);
+  ctx.beginPath();
+  for(let a=0;a<=Math.PI*2+0.01;a+=0.04){const e=1.02+0.035*Math.sin(5*a)+0.02*Math.sin(11*a+1),x=cx+Math.cos(a)*1.4*e*sc,y=cy+Math.sin(a)*e*sc;a?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  ctx.fillStyle=ink;ctx.globalAlpha=0.035;ctx.fill();ctx.globalAlpha=0.18;ctx.strokeStyle=ink;ctx.lineWidth=1;ctx.stroke();
+  for(const p of pts){
+    const a=Math.min(1,Math.max(0,(prog-p.d)*3));if(!a)continue;
+    ctx.globalAlpha=a*(act<0||p.t===act?0.9:0.1);
+    ctx.fillStyle=col[p.t];ctx.beginPath();ctx.arc(cx+p.x*sc,cy+p.y*sc,r0*p.s*(act===p.t?1.25:1),0,6.2832);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(!narrow&&prog>1){
+    ctx.font='500 14px "Inter Tight",sans-serif';ctx.textBaseline='middle';ctx.lineJoin='round';
+    for(const l of labels){
+      const ax=cx+l.ax*sc,ay=cy+l.ay*sc,tx=cx+l.tx*sc,ty=cy+l.ty*sc,ex=tx+(l.al==='right'?6:-6);
+      ctx.strokeStyle=ink;ctx.globalAlpha=0.5;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ex,ty);ctx.lineTo(ax,ay);ctx.stroke();
+      ctx.beginPath();ctx.arc(ax,ay,2.5,0,6.2832);ctx.fillStyle=ink;ctx.fill();ctx.globalAlpha=1;
+      ctx.textAlign=l.al;ctx.lineWidth=4;ctx.strokeStyle=bg;ctx.strokeText(l.t,tx,ty);ctx.fillStyle=ink;ctx.fillText(l.t,tx,ty);
+    }
+  }
+  if(prog<1.6){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(cv);
+const mo=new MutationObserver(()=>draw());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
+if(!reduce)t0=performance.now();
+draw();
+}
+</script>
+</body>
+</html>
